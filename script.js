@@ -12,12 +12,7 @@ function updateCounters() {
   completedTasks.textContent = completed.length;
 }
 
-addBtn.addEventListener("click", function () {
-  const taskText = taskInput.value;
-  if (taskText === "") {
-    alert("Please enter a task!");
-    return;
-  }
+function createTask(taskText) {
   const newTask = document.createElement("li");
   newTask.classList.add("task");
   newTask.innerHTML = `
@@ -26,9 +21,11 @@ addBtn.addEventListener("click", function () {
         <span>${taskText}</span>
     </div>
     <button class="delete-btn">🗑</button>`;
+
   const deleteBtn = newTask.querySelector(".delete-btn");
   const checkbox = newTask.querySelector("input");
   const taskTextSpan = newTask.querySelector("span");
+
   deleteBtn.addEventListener("click", function () {
     newTask.remove();
     updateCounters();
@@ -47,13 +44,27 @@ addBtn.addEventListener("click", function () {
   });
 
   taskList.appendChild(newTask);
+
+  updateCounters();
+}
+addBtn.addEventListener("click", function () {
+  const taskText = taskInput.value.trim();
+  if (taskText === "") {
+    alert("Please enter a task!");
+    return;
+  }
+  createTask(taskText);
+
   taskInput.value = "";
   taskInput.focus();
-  updateCounters();
 });
+
 taskInput.addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
     addBtn.click();
   }
 });
+createTask("Learn JavaScript");
+createTask("Build Portfolio");
+createTask("Finish To-Do App");
 updateCounters();
