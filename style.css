@@ -80,3 +80,71 @@ li {
   text-align: center;
   color: lightpink;
 }
+.filters {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filters button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #444060;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filters button:hover {
+  background: #ff5f96;
+}
+
+.filters button.active {
+  background: #ff5f96;
+}
+#clear-completed-btn {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #444060;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#clear-completed-btn:hover {
+  background: #ff5f96;
+}
+.container {
+  padding: 40px;
+}
+h1 {
+  font-size: 3rem;
+  margin-bottom: 30px;
+}
+.task {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.task {
+  transition: 0.25s;
+}
+
+.task:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
